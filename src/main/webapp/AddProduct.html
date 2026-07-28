@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>eStore - Add Product</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#4e54c8);
+    background-size:400% 400%;
+    animation:bgAnimation 12s ease infinite;
+    position:relative;
+}
+
+/* Animated Background */
+
+@keyframes bgAnimation{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Circles */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(10px);
+    animation:float 8s infinite alternate;
+}
+
+body::before{
+    width:260px;
+    height:260px;
+    background:#00e5ff88;
+    top:-60px;
+    left:-70px;
+}
+
+body::after{
+    width:300px;
+    height:300px;
+    background:#ff00ff55;
+    bottom:-80px;
+    right:-80px;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(40px);
+    }
+}
+
+/* Card */
+
+.container{
+    width:430px;
+    backdrop-filter:blur(18px);
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    animation:card 1.2s ease;
+}
+
+@keyframes card{
+    from{
+        opacity:0;
+        transform:translateY(50px) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+h1{
+    color:white;
+    text-align:center;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+.inputBox{
+    margin-bottom:18px;
+}
+
+.inputBox label{
+    color:white;
+    display:block;
+    margin-bottom:6px;
+    font-size:15px;
+}
+
+.inputBox input{
+    width:100%;
+    padding:13px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.18);
+    color:white;
+    font-size:15px;
+    transition:.4s;
+}
+
+.inputBox input::placeholder{
+    color:#ddd;
+}
+
+.inputBox input:focus{
+    background:rgba(255,255,255,.25);
+    transform:scale(1.03);
+    box-shadow:0 0 15px cyan;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:600;
+    color:white;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    transition:.4s;
+}
+
+button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 25px rgba(0,114,255,.5);
+}
+
+/* Links */
+
+.links{
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.links a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:500;
+    transition:.3s;
+}
+
+.links a:hover{
+    color:#00e5ff;
+    letter-spacing:1px;
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+.container{
+    width:90%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛒 Add Product</h1>
+
+<form action="aps" method="post">
+
+<div class="inputBox">
+<label>Product Code</label>
+<input type="text" name="pcode" placeholder="Enter Product Code">
+</div>
+
+<div class="inputBox">
+<label>Product Name</label>
+<input type="text" name="pname" placeholder="Enter Product Name">
+</div>
+
+<div class="inputBox">
+<label>Product Company</label>
+<input type="text" name="pcompy" placeholder="Enter Company Name">
+</div>
+
+<div class="inputBox">
+<label>Product Price</label>
+<input type="text" name="pprice" placeholder="Enter Price">
+</div>
+
+<div class="inputBox">
+<label>Product Quantity</label>
+<input type="text" name="paty" placeholder="Enter Quantity">
+</div>
+
+<button type="submit">
+➕ ADD PRODUCT
+</button>
+
+</form>
+
+<div class="links">
+<a href="viewProducts">📦 View Products</a>
+<a href="logoutp">🚪 Logout</a>
+</div>
+
+</div>
+
+</body>
+</html>

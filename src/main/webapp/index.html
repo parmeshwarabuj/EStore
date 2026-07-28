@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>eStore | Home</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#0F2027,#203A43,#2C5364,#4E54C8);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* Animated Background */
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Glow */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(30px);
+    animation:float 8s infinite alternate;
+}
+
+body::before{
+    width:260px;
+    height:260px;
+    background:#00E5FF66;
+    top:-70px;
+    left:-70px;
+}
+
+body::after{
+    width:300px;
+    height:300px;
+    background:#7F00FF55;
+    bottom:-80px;
+    right:-80px;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(40px);
+    }
+}
+
+/* Floating Shopping Icons */
+
+.icon{
+    position:absolute;
+    font-size:35px;
+    opacity:.20;
+    animation:move 10s linear infinite;
+}
+
+.i1{left:8%;top:15%;}
+.i2{right:10%;top:25%;animation-delay:2s;}
+.i3{left:15%;bottom:15%;animation-delay:4s;}
+.i4{right:15%;bottom:18%;animation-delay:6s;}
+
+@keyframes move{
+    from{
+        transform:translateY(0) rotate(0deg);
+    }
+    to{
+        transform:translateY(-90px) rotate(360deg);
+    }
+}
+
+/* Main Card */
+
+.container{
+    width:500px;
+    text-align:center;
+    padding:45px;
+    border-radius:25px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 20px 45px rgba(0,0,0,.4);
+    animation:popup .9s ease;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:translateY(60px) scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.logo{
+    font-size:70px;
+}
+
+h1{
+    color:white;
+    margin:10px 0;
+    font-size:36px;
+}
+
+p{
+    color:#ddd;
+    margin-bottom:35px;
+    font-size:18px;
+}
+
+/* Buttons */
+
+.btn{
+    display:block;
+    width:100%;
+    padding:15px;
+    margin:18px 0;
+    border-radius:35px;
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.admin{
+    background:linear-gradient(45deg,#00C853,#64DD17);
+}
+
+.customer{
+    background:linear-gradient(45deg,#2196F3,#00B0FF);
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(255,255,255,.25);
+    letter-spacing:1px;
+}
+
+.footer{
+    margin-top:25px;
+    color:#ddd;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="icon i1">🛒</div>
+<div class="icon i2">📦</div>
+<div class="icon i3">💳</div>
+<div class="icon i4">🏷️</div>
+
+<div class="container">
+
+<div class="logo">🛍️</div>
+
+<h1>eStore</h1>
+
+<p>Welcome to the Online Shopping Management System</p>
+
+<a href="AdminLogin.html" class="btn admin">
+👨‍💼 Admin Login
+</a>
+
+<a href="CustomerLogin.html" class="btn customer">
+👤 Customer Login
+</a>
+
+<div class="footer">
+© 2026 eStore | Online Shopping Management System
+</div>
+
+</div>
+
+</body>
+</html>
